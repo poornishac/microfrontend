@@ -7,7 +7,7 @@ import { isBot } from 'src/utils/commonUtils';
 let initClever = false;
 
 const domainUrl = process.env.NEXT_PUBLIC_NEXT_DOMAIN || '';
-const isStage = domainUrl.includes("app-stage.herkey.com");
+const isStage = domainUrl.includes("test.com");
 
 function getOperatingSystem() {
   if (typeof window === 'undefined') return 'Not known';
@@ -50,9 +50,6 @@ export const initCleverTap = async () => {
           const wzrk = document.createElement('script');
           wzrk.type = 'text/javascript';
           wzrk.async = true;
-          wzrk.src = document.location.protocol === 'https:'
-            ? 'https://d2r1yp2w7bby2u.cloudfront.net/js/clevertap.min.js'
-            : 'http://static.clevertap.com/js/clevertap.min.js';
           
           wzrk.onload = function () {
             console.log('CleverTap script loaded successfully.');
@@ -387,3 +384,4 @@ export const CommonEvent = async (eventName, properties = {}) => {
     });
   }
 };
+
