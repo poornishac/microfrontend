@@ -19,7 +19,7 @@ export const getUserPlatform = () => {
 }
 const GUEST_UUID_KEY = 'guest_uuid';
 const GUEST_UUID_COOKIE_NAME = 'guest_uuid';
-const COOKIE_DOMAIN = '.herkey.com'; // Leading dot allows subdomain access
+const COOKIE_DOMAIN = '.test.com'; // Leading dot allows subdomain access
 
 function generateUUID() {
   try {
@@ -70,7 +70,6 @@ export function getOrCreateGuestUUID() {
     // If found in cookie but not in localStorage, store in localStorage
     if (uuid) {
       localStorage.setItem(GUEST_UUID_KEY, uuid);
-      console.log('[HerKey] Guest UUID found in cookie, synced to localStorage:', uuid);
     }
   }
   
@@ -87,7 +86,6 @@ export function getOrCreateGuestUUID() {
       secure: process.env.NODE_ENV === 'production',
       expires: 365 // 1 year expiration
     });
-    console.log('[HerKey] New guest UUID created and stored in localStorage and cookie:', uuid);
   } else {
     // Ensure cookie is also synced (for cross-domain access)
     const cookieUuid = Cookies.get(GUEST_UUID_COOKIE_NAME);
@@ -99,9 +97,7 @@ export function getOrCreateGuestUUID() {
         secure: process.env.NODE_ENV === 'production',
         expires: 365 // 1 year expiration
       });
-      console.log('[HerKey] Synced guest UUID to cookie:', uuid);
     } else {
-      console.log('[HerKey] Existing guest UUID found:', uuid);
     }
   }
 
@@ -191,10 +187,10 @@ export const handleSignUpWithTracking = async () => {
     await CommonEvent('HK_SIGNUP_CLICK', trackingEventData);
     
     const apiEndpoint = process.env.NEXT_PUBLIC_API_ENDPOINT || '';
-    const captureEventUrl = `${apiEndpoint}v1/herkey/tracking/events/capture-event`;
+    const captureEventUrl = `${apiEndpoint}v1/tracking/events/capture-event`;
     
     const token = typeof window !== 'undefined' 
-        ? (localStorage.getItem('auth-token') || localStorage.getItem('auth_token') || 'eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl9rZXkiOiJhbm9uXzY2NDc1YTkzOWYzMDkzODBiNjg1OTI2YzQxZTA2YzAxNzVjNmJlZjZhYjJiYmY3N2IzZTNmZTkyYmI2OWViMjgiLCJwYXRoIjoiYW5vbl91c2VyX3Rva2VuX2J1Y2tldC9hbm9uXzY2NDc1YTkzOWYzMDkzODBiNjg1OTI2YzQxZTA2YzAxNzVjNmJlZjZhYjJiYmY3N2IzZTNmZTkyYmI2OWViMjgiLCJleHBpcnkiOjE3Njc0MjYwNjYsInR5cGUiOiIyZiIsImlhdCI6MTc2NDgzNDA2NX0.e24CSBCot8U8MEiogT0108OgPZ5ZolG9dtnsS9zRkQqurx38BogXOTp2P79GzXn0AOcwpwMkSMQTY-39g7KgX2Un_HYUnyTNAnw3LO-wToFNUBnQWm_alBPrGIXs2hDNIuxEAS_sgEho0uN5q_LlaH1rGPAoFCAILmOD-lxjyvfJ6981ZgDkMMh6TXYeQ7cn9lXioos4ohqv4KaifvbnRRgxpkMbbfrMUaXlgYgbD4vUzikXm2K3V1gduAmoEJtLNhA8VRyrqI7qmH-ajsDTEqKiDBJzbyvHqlas3VabSL7HPKrLtvg4LvJAfpSXCiXbGK26-5vQdaemk4c-KZ5o0g')
+        ? (localStorage.getItem('auth-token') || localStorage.getItem('auth_token'))
         : '';
     
     fetch(captureEventUrl, {
@@ -221,4 +217,5 @@ export const handleSignUpWithTracking = async () => {
         window.location.href = signUpUrl;
     }, 200);
 };
+
 
