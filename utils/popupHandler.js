@@ -28,7 +28,7 @@ export const showSignUpPopup = (setShowPopup, actionName = 'this feature') => {
 const createMessageHandler = (setShowPopup) => {
   return (event) => {
     const allowedOrigins = [
-      'herkey.com',
+      'test.com',
       'localhost',
       '127.0.0.1'
     ];
@@ -88,3 +88,4 @@ export const useUnlockMeetPopupHandler = (options = {}) => {
     };
   }, [setShowPopup]);
 };
+
