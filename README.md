@@ -36,8 +36,8 @@ A modern, production-ready microfrontend for real-time video conferencing built 
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/poornishac/agora-microfrontend.git
-cd agora-microfrontend
+git clone https://github.com/poornishac/microfrontend.git
+cd microfrontend
 ```
 
 2. Install dependencies:
@@ -254,4 +254,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 Poornisha Chandrasekaran - [poornishachandrasekar@gmail.com](mailto:poornishachandrasekar@gmail.com)
 
-Project Link: [https://github.com/poornishac/agora-microfrontend](https://github.com/poornishac/agora-microfrontend)
+Project Link: [https://github.com/poornishac/microfrontend.git](https://github.com/poornishac/microfrontend.git)
