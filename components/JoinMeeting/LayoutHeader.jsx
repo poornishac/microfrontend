@@ -63,11 +63,11 @@ const LayoutHeader = ({
         // Send tracking event using fetch with keepalive
         // This ensures the request completes even if page navigates away
         const apiEndpoint = process.env.NEXT_PUBLIC_API_ENDPOINT || '';
-        const captureEventUrl = `${apiEndpoint}v1/herkey/tracking/events/capture-event`;
+        const captureEventUrl = `${apiEndpoint}/tracking/events/capture-event`;
         
         // Get token - use hardcoded token from instance.js or from localStorage
         const token = typeof window !== 'undefined' 
-            ? (localStorage.getItem('auth-token') || localStorage.getItem('auth_token') || 'eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl9rZXkiOiJhbm9uXzY2NDc1YTkzOWYzMDkzODBiNjg1OTI2YzQxZTA2YzAxNzVjNmJlZjZhYjJiYmY3N2IzZTNmZTkyYmI2OWViMjgiLCJwYXRoIjoiYW5vbl91c2VyX3Rva2VuX2J1Y2tldC9hbm9uXzY2NDc1YTkzOWYzMDkzODBiNjg1OTI2YzQxZTA2YzAxNzVjNmJlZjZhYjJiYmY3N2IzZTNmZTkyYmI2OWViMjgiLCJleHBpcnkiOjE3Njc0MjYwNjYsInR5cGUiOiIyZiIsImlhdCI6MTc2NDgzNDA2NX0.e24CSBCot8U8MEiogT0108OgPZ5ZolG9dtnsS9zRkQqurx38BogXOTp2P79GzXn0AOcwpwMkSMQTY-39g7KgX2Un_HYUnyTNAnw3LO-wToFNUBnQWm_alBPrGIXs2hDNIuxEAS_sgEho0uN5q_LlaH1rGPAoFCAILmOD-lxjyvfJ6981ZgDkMMh6TXYeQ7cn9lXioos4ohqv4KaifvbnRRgxpkMbbfrMUaXlgYgbD4vUzikXm2K3V1gduAmoEJtLNhA8VRyrqI7qmH-ajsDTEqKiDBJzbyvHqlas3VabSL7HPKrLtvg4LvJAfpSXCiXbGK26-5vQdaemk4c-KZ5o0g')
+            ? (localStorage.getItem('auth-token') || localStorage.getItem('auth_token'))
             : '';
         
         // Use fetch with keepalive to ensure request completes even during page navigation
@@ -111,7 +111,7 @@ const LayoutHeader = ({
                 >
                     <Image
                         src={images.plainLogo}
-                        alt='Herkey'
+                        alt=''
                         width={89}
                         height={30}
                     />
@@ -192,5 +192,6 @@ const LayoutHeader = ({
         </StickyWrapper>
     )
 }
+
 
 export default LayoutHeader;
