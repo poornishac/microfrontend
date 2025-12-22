@@ -11,23 +11,23 @@ export const getAgoraTokenForSDK = async (discussionId, options = {}) => {
   }
   
   const response = await axiosInstance.post(
-    "v1/herkey/sessions/agora-generate-token",
+    "v1/sessions/agora-generate-token",
     payload
   );
   return response.data;
 };
 
 export const getActiveRecording = async (discussionId) => {
-  const response = await axiosInstance.get(`v1/herkey/sessions/agora-active-recording/${discussionId}`);
+  const response = await axiosInstance.get(`v1/sessions/agora-active-recording/${discussionId}`);
   return response.data;
 };
 
 export const checkProfanity = async (text, clientId) => {
   const response = await axiosInstance.put(
-    "v1/herkey/sessions/check-text-profanity",
+    "v1/sessions/check-text-profanity",
     {
       input_text: text,
-      clientid: "9732a38ebf1a0aeaee74efe5e64acfd310144717233c3407377f34d0c2d6af28"
+      clientid: ""
     }
   );
   return response.data;
@@ -36,7 +36,7 @@ export const checkProfanity = async (text, clientId) => {
 export const sendTrackingEvent = async (eventData) => {
   try {
     const response = await axiosInstance.post(
-      "v1/herkey/tracking/events/capture-event",
+      "v1/tracking/events/capture-event",
       eventData
     );
     return response.data;
@@ -49,10 +49,11 @@ export const sendTrackingEvent = async (eventData) => {
 
   export const getSessionId = async () => {
     try {
-      const response = await axiosInstance.get("v1/herkey/generate-session");
+      const response = await axiosInstance.get("v1/generate-session");
       return response;
     } catch (err) {
       console.error('Failed to get session ID:', err);
       return null;
     }
+
 }
