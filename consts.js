@@ -1,13 +1,3 @@
-export const MAKE_IT_FEATURED_STATUS = {
-    APPROVED: 'Approved',
-    REQUESTED: 'Requested'
-}
-
-export const PAYMENT_STATUS = {
-    SUCCESS: "captured",
-    FAILED: "failed",
-    ATTEMPTED: "attempted",
-  };
 
 export const AGORA_USER_ROLE = {
     MOD: 'mod',
@@ -44,10 +34,6 @@ export const AGORA_AUDIO_LEVEL = 30;
 
 export const MAX_PRESENTER_REQUESTS = 8;
 
-//This holds the array of company id in which we need to redirect to the redirect url 
-//Our job application process(3 steps flow) will not come here
-export const COMPANY_IDS_REDIRECT = [6791];
-
 export const qualityStatusMap = {
     0: "Unknown",
     1: "Excellent",
@@ -57,4 +43,5 @@ export const qualityStatusMap = {
     5: "Very Poor",
     6: "Disconnected"
   };
+
   
