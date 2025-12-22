@@ -1,0 +1,53 @@
+{
+  "name": "agora-new-microservice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Agora meeting microservice with modular architecture",
+  "scripts": {
+    "local": "node local_server.js",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "analyze": "ANALYZE=true next build"
+  },
+  "dependencies": {
+    "@emotion/cache": "11.10.8",
+    "@emotion/react": "11.10.8",
+    "@emotion/server": "11.10.0",
+    "@emotion/styled": "11.10.8",
+    "@iconify/react": "4.1.0",
+    "@mui/icons-material": "^5.15.15",
+    "@mui/lab": "5.0.0-alpha.128",
+    "@mui/material": "5.12.2",
+    "@mui/system": "5.12.1",
+    "@react-spring/web": "^9.7.5",
+    "@reduxjs/toolkit": "1.9.5",
+    "@use-gesture/react": "^10.3.1",
+    "agora-rtc-sdk-ng": "^4.23.0",
+    "agora-rtm": "^2.2.2",
+    "autoprefixer": "10.4.16",
+    "axios": "1.4.0",
+    "js-cookie": "^3.0.5",
+    "next": "13.3.2",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-query": "^3.39.3",
+    "react-redux": "8.0.5",
+    "react-svg": "^16.3.0",
+    "react-window": "^1.8.9",
+    "sass": "^1.63.6",
+    "simplebar-react": "^3.2.4",
+    "tailwindcss": "3.3.3"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "^15.4.2",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^18.2.21",
+    "@types/react-dom": "^18.2.7",
+    "eslint": "^9.39.1",
+    "redux-logger": "^3.0.6",
+    "typescript": "^5.8.3"
+  }
+}

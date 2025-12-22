@@ -1,0 +1,80 @@
+@import "./styles/styles.scss";
+
+.form-control:focus {
+  box-shadow: none;
+}
+
+.borderStyle {
+  border: 2px solid #935073;
+}
+
+.DefaultborderStyle {
+  border: 1px solid #dcdcdc;
+}
+
+.Toastify .Toastify__toast {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+}
+
+.datePickerCstmStyle .MuiPickersLayout-actionBar {
+  display: none;
+}
+
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.NetworkTab {
+  position: relative;
+  width: 100%;
+  z-index: 10;
+  background-color: white;
+  padding: 20px;
+  border-top-left-radius: 40px;
+  transition: top 0.3s ease;
+}
+
+.fixed {
+  position: fixed;
+  top: 0;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    top: 50px;
+  }
+
+  to {
+    top: -50px;
+  }
+}
+
+.networkTab,
+.followCard {
+  transition: all 500ms;
+}
+
+
+@media screen and (max-width: 379px) {
+  .followCard {
+    width: 150px;
+  }
+}
+
+
+body.stage nextjs-portal {
+  display: none;
+}
+body.prod nextjs-portal {
+  display: none;
+}
+
+.displayNone{
+  display: none;
+}
+nextjs-portal{display: none;}
