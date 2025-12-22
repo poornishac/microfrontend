@@ -4,7 +4,7 @@ export function middleware(request) {
   const { pathname } = request.nextUrl;
   
   // Get the main frontend URL from environment variable
-  const frontendUrl = process.env.NEXT_PUBLIC_UNLOCK_FRONTEND_URL || 'https://stage.herkey.com';
+  const frontendUrl = process.env.NEXT_PUBLIC_UNLOCK_FRONTEND_URL;
   
   // Allow health check endpoint (for monitoring/load balancers)
   if (pathname === '/api/health') {
@@ -49,4 +49,5 @@ export const config = {
     '/((?!_next/static|_next/image|favicon.ico|robots.txt|images|.*\\.svg|.*\\.jpg|.*\\.png|.*\\.ico).*)',
   ],
 };
+
 
