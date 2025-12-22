@@ -1,0 +1,13 @@
+$wrapper-margin-top: 28px;
+
+$label-margin-bottom: 6px;
+
+.input-wrapper-container {
+  margin-top: $wrapper-margin-top;
+
+  //INPUT LABEL
+  .input-label {
+    margin-bottom: $label-margin-bottom;
+  }
+}
+
