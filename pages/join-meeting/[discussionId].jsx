@@ -90,7 +90,7 @@ const JoinMeeting = () => {
         path: '/',
         sameSite: 'Lax',
         secure: process.env.NEXT_PUBLIC_ENV_SERVER === 'production' ? true : false,
-        domain: '.herkey.com'
+        domain: '.test.com'
       });
 
       // Clean URL immediately (token only visible for milliseconds)
@@ -147,8 +147,8 @@ const JoinMeeting = () => {
   }, []);
 
   useEffect(() => {
-    Cookies.remove('auth_token', { path: '/', domain: '.herkey.com' });
-    Cookies.remove('token', { path: '/', domain: '.herkey.com' });
+    Cookies.remove('auth_token', { path: '/', domain: '.test.com' });
+    Cookies.remove('token', { path: '/', domain: '.test.com' });
     Cookies.remove('auth_token', { path: '/' });
     Cookies.remove('token', { path: '/' });
   }, []);
@@ -1897,7 +1897,6 @@ const JoinMeeting = () => {
             // Mark as joining to prevent duplicate calls
             isJoiningSessionRef.current = true;
             processedDiscussionIdRef.current = discussionId;
-            // Fetch Agora token using herkey token (stored in DiscussionService)
             const response = await getAgoraTokenForSDK(discussionId, { device_id: getOrCreateGuestUUID() });
 
             if (response?.body) {
@@ -2103,3 +2102,4 @@ const JoinMeeting = () => {
 };
 
 export default JoinMeeting;
+
