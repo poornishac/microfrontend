@@ -6,8 +6,10 @@ import { isBot } from 'src/utils/commonUtils';
 // Global flag to ensure Clevertap is initialized only once
 let initClever = false;
 
+// Determine if running in staging/development environment
 const domainUrl = process.env.NEXT_PUBLIC_NEXT_DOMAIN || '';
-const isStage = domainUrl.includes("test.com");
+const stageDomain = process.env.NEXT_PUBLIC_STAGE_DOMAIN || 'localhost';
+const isStage = domainUrl.includes(stageDomain) || process.env.NEXT_PUBLIC_ENV_SERVER === 'development';
 
 function getOperatingSystem() {
   if (typeof window === 'undefined') return 'Not known';

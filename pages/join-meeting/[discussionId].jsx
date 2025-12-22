@@ -86,11 +86,14 @@ const JoinMeeting = () => {
       // Set local cookie with environment-specific name and domain
       const cookieName = getAuthTokenCookieName();
 
+      // Cookie domain - use environment variable or default to current domain
+      const cookieDomain = process.env.NEXT_PUBLIC_COOKIE_DOMAIN || '';
+      
       Cookies.set(cookieName, token, {
         path: '/',
         sameSite: 'Lax',
         secure: process.env.NEXT_PUBLIC_ENV_SERVER === 'production' ? true : false,
-        domain: '.test.com'
+        ...(cookieDomain && { domain: cookieDomain })
       });
 
       // Clean URL immediately (token only visible for milliseconds)
@@ -147,8 +150,14 @@ const JoinMeeting = () => {
   }, []);
 
   useEffect(() => {
-    Cookies.remove('auth_token', { path: '/', domain: '.test.com' });
-    Cookies.remove('token', { path: '/', domain: '.test.com' });
+    // Remove cookies with domain if configured, otherwise remove from current domain
+    const cookieDomain = process.env.NEXT_PUBLIC_COOKIE_DOMAIN || '';
+    const cookieOptions = cookieDomain 
+      ? { path: '/', domain: cookieDomain }
+      : { path: '/' };
+    
+    Cookies.remove('auth_token', cookieOptions);
+    Cookies.remove('token', cookieOptions);
     Cookies.remove('auth_token', { path: '/' });
     Cookies.remove('token', { path: '/' });
   }, []);

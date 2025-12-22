@@ -1,8 +1,23 @@
 {
-  "name": "agora-new-microservice",
+  "name": "agora-video-microfrontend",
   "version": "1.0.0",
-  "private": true,
-  "description": "Standalone Agora meeting microservice with modular architecture",
+  "description": "A modern microfrontend for real-time video conferencing built with Next.js and Agora SDK",
+  "author": "Poornisha Chandrasekaran <poornishachandrasekar@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/poornishac/agora-microfrontend.git"
+  },
+  "keywords": [
+    "agora",
+    "video-conferencing",
+    "microfrontend",
+    "nextjs",
+    "react",
+    "real-time",
+    "webrtc"
+  ],
+  "private": false,
   "scripts": {
     "local": "node local_server.js",
     "dev": "next dev",

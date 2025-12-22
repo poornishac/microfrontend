@@ -19,7 +19,9 @@ export const getUserPlatform = () => {
 }
 const GUEST_UUID_KEY = 'guest_uuid';
 const GUEST_UUID_COOKIE_NAME = 'guest_uuid';
-const COOKIE_DOMAIN = '.test.com'; // Leading dot allows subdomain access
+// Cookie domain - can be configured via environment variable
+// Defaults to empty string (current domain only) if not set
+const COOKIE_DOMAIN = process.env.NEXT_PUBLIC_COOKIE_DOMAIN || '';
 
 function generateUUID() {
   try {

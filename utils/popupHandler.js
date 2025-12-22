@@ -27,11 +27,15 @@ export const showSignUpPopup = (setShowPopup, actionName = 'this feature') => {
 
 const createMessageHandler = (setShowPopup) => {
   return (event) => {
-    const allowedOrigins = [
-      'test.com',
-      'localhost',
-      '127.0.0.1'
-    ];
+    // Allowed origins for postMessage - can be configured via environment variable
+    const allowedOriginsEnv = process.env.NEXT_PUBLIC_ALLOWED_ORIGINS || '';
+    const allowedOrigins = allowedOriginsEnv 
+      ? allowedOriginsEnv.split(',').map(origin => origin.trim())
+      : [
+          'localhost',
+          '127.0.0.1',
+          window.location.hostname // Allow current domain
+        ];
     
     let origin;
     try {
